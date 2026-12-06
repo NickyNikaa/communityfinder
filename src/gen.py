@@ -578,8 +578,8 @@ if HOUSES:
     houses_html='<div class="grid">%s</div>'%''.join(house_card(h) for h in HOUSES)
 else:
     houses_html='<p class="lede">Hier erscheinen die ersten Häuser, sobald sie eingetragen sind. Du betreibst eines oder planst eines? Schick uns unten eine Anfrage als Host.</p>'
-ch=f"""<div class="pagehead"><span class="eyebrow">Neu: Community Houses</span><h1 class="page-title">Gemeinsam wohnen, arbeiten und Zeit verbringen</h1>
-<p class="page-sub">Community Houses sind Häuser, in denen Menschen für einige Wochen, für 1 bis 6 Monate oder dauerhaft zusammenleben. Zum Beispiel ein gemietetes Haus am Meer, in dem ein paar Leute remote arbeiten, abends zusammen kochen und am Wochenende etwas unternehmen. Wir bringen Menschen zusammen, die zueinander passen.</p>
+ch=f"""<div class="pagehead"><span class="eyebrow">Neu: Community Houses</span><h1 class="page-title">Spend your time well, with people who fit your daily moods</h1>
+<p class="page-sub">Community Houses sind Häuser, in denen Menschen für einige Wochen, Monate oder langfristig zusammenleben. Zum Beispiel ein gemietetes Haus am Meer, in dem ein paar Leute remote arbeiten, abends zusammen kochen und am Wochenende etwas unternehmen. Wir bringen Menschen zusammen, die zueinander passen.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a class="btn primary" href="#chBox">Interesse anmelden</a><a class="btn ghost" href="#haeuser">Häuser ansehen</a></div></div>
 <section class="csec"><h2>Warum Community Houses?</h2>
 <div class="prose-l" style="max-width:760px"><p class="lede">Wer allein lebt, remote arbeitet oder in einer neuen Stadt ankommt, findet nicht von selbst Anschluss. Ein gemeinsames Haus löst das auf natürliche Weise: Man isst zusammen, arbeitet nebeneinander und teilt den Alltag. Das wirkt Einsamkeit entgegen. Es ist für Singles ein guter Weg, entspannt neue Leute kennenzulernen, aber genauso für alle anderen, die gern in Gesellschaft leben.</p></div></section>
