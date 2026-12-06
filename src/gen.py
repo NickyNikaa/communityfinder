@@ -329,9 +329,13 @@ for city,slug in cities:
     _wk=CAL_BY_CITY.get(city,[])
     # --- Einstiegstipps und FAQ je Stadt (aus den Daten der Stadt erzeugt) ---
     local_txt=CITY_LOCAL.get(city,'')
-    leute_l=[e for e in items if e['c']=='leute']
+    leute_l=[e for e in items if e['c']=='leute' and e['f']!='online' and not re.search(r'wohnung|zimmer|\bwg\b|discord|reddit|r/',e['n'],re.I)]
     top3=[CAT[c] for c,_ in collections.Counter(e['c'] for e in items).most_common(3)]
-    names3=[e['n'] for e in items[:3]]
+    names3=[]
+    for _c,_ in collections.Counter(e['c'] for e in items).most_common(3):
+        _f=[e for e in items if e['c']==_c and e['f']!='online']
+        if _f: names3.append(_f[0]['n'])
+    if not names3: names3=[e['n'] for e in items[:3]]
     if leute_l: g1=f'Für den Start eignen sich offene Treffs wie {join_de([e["n"] for e in leute_l[:3]])}. Sie sind darauf ausgelegt, dass Neue vorbeikommen.'
     else: g1=f'Für den Start eignen sich Gruppen mit festem Rhythmus, etwa aus den Bereichen {join_de(top3)}. Dort siehst du jede Woche dieselben Leute.'
     g2=(f'Im Kalender sind {len(_wk)} Gruppen mit festen, wiederkehrenden Terminen für {city} eingetragen.') if _wk else ''
@@ -341,7 +345,7 @@ for city,slug in cities:
       +(f'<div class="chips" style="margin:14px 0">{gchips}</div>' if gchips else '')
       +'<p class="note">Mehr Tipps: <a href="/ratgeber/freunde-finden-nach-dem-umzug/">Freunde finden nach dem Umzug</a>, <a href="/ratgeber/stammtisch-finden-und-hingehen/">Allein zum Stammtisch</a> und <a href="/ratgeber/neu-in-der-stadt-leute-kennenlernen/">Neu in der Stadt: 9 Wege, Leute kennenzulernen</a>.</p></section>')
     cq=[(f'Wie lerne ich in {city} neue Leute kennen?',f'Am besten über Gruppen mit festem Rhythmus. In {city} stehen {len(items)} Einträge im Verzeichnis, darunter {join_de(names3)}. Geh mehrmals zur selben Gruppe, dann wirst du schnell zum bekannten Gesicht.'),
-        (f'Gibt es in {city} Stammtische und Treffs für Neue?',(f'Ja, im Verzeichnis stehen {len(leute_l)} Gruppen in der Kategorie Neue Leute, zum Beispiel {join_de([e["n"] for e in leute_l[:3]])}.') if leute_l else f'Aktuell sind in {city} nur wenige offene Treffs für Neue eingetragen. Gruppen aus Sport, Spielen oder Sprachen sind ein guter Einstieg. Du kannst einen Stammtisch eintragen lassen oder selbst einen starten.'),
+        (f'Gibt es in {city} Stammtische und Treffs für Neue?',(f'Ja, im Verzeichnis {"steht" if len(leute_l)==1 else "stehen"} {len(leute_l)} {"Gruppe" if len(leute_l)==1 else "Gruppen"} in der Kategorie Neue Leute, zum Beispiel {join_de([e["n"] for e in leute_l[:3]])}.') if leute_l else f'Aktuell sind in {city} nur wenige offene Treffs für Neue eingetragen. Gruppen aus Sport, Spielen oder Sprachen sind ein guter Einstieg. Du kannst einen Stammtisch eintragen lassen oder selbst einen starten.'),
         (f'Welche Themen gibt es in {city} besonders häufig?',f'Am häufigsten sind im Verzeichnis die Kategorien {join_de(top3)}. Alle Themen findest du oben auf dieser Seite.'),
         (f'Wie aktuell sind die Einträge für {city}?','Wir prüfen die Links alle zwei Wochen automatisch. Instagram und Facebook rufen wir dabei nicht automatisch ab, deshalb prüfe Termine bitte vor dem Besuch bei der Community.')]
     cfaq='<section class="csec" id="faq"><h2>Häufige Fragen zu %s</h2><div class="faq">%s</div></section>'%(E(city),''.join('<details><summary>%s</summary><p>%s</p></details>'%(E(q),E(a)) for q,a in cq))
@@ -379,7 +383,7 @@ for city,slug in cities:
         info=CATINFO[cid]; label=info[0]
         l=sorted(COMBO[(city,cid)],key=lambda e:(-e['q'],e['n'].lower()))
         n=len(l)
-        _ct={'leute':('Leute kennenlernen in %s','Leute kennenlernen in %s: %d Stammtische und Treffs'),
+        _ct={'leute':('Leute kennenlernen in %s','Leute kennenlernen in %s: %d Gruppen und Treffs'),
              'spiele':('Spieleabende und Brettspiele in %s','Spieleabende und Brettspielgruppen in %s: %d Gruppen'),
              'sprachen':('Sprachtandem und Sprachcafé in %s','Sprachtandem und Sprachcafé in %s: %d Treffs'),
              'outdoor':('Wandergruppen und Outdoor in %s','Wandergruppen und Outdoor in %s: %d Gruppen')}.get(cid)
