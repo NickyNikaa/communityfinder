@@ -32,6 +32,8 @@ CAT=dict(CATS)
 by_city=collections.defaultdict(list)
 for e in data: by_city[e['t']].append(e)
 N=len(data)
+try: CITY_LOCAL=json.load(open(ROOT+'/data/city_texts.json',encoding='utf8'))
+except Exception: CITY_LOCAL={}
 def w(path,content):
     full=os.path.join(OUT,path)
     os.makedirs(os.path.dirname(full),exist_ok=True)
@@ -290,6 +292,9 @@ def city_intro(city,items):
     runs=[e for e in items if 'run club' in e['g'] or 'parkrun' in e['g']]
     s4=f'Dazu kommen {len(runs)} Run Clubs und parkrun-Läufe.' if len(runs)>=3 else ''
     return [s1+' '+s2,(s3+' '+s4).strip()]
+def join_de(xs):
+    xs=list(xs)
+    return xs[0] if len(xs)==1 else ', '.join(xs[:-1])+' und '+xs[-1]
 MINCOMBO=3
 COMBO={}
 for e in data:
@@ -322,6 +327,24 @@ for city,slug in cities:
         secs+='<section class="csec" id="k-%s"><h2>%s</h2>%s<ul class="rows">%s</ul></section>'%(cid,E(CAT[cid]),more,rows)
     intro=city_intro(city,items)
     _wk=CAL_BY_CITY.get(city,[])
+    # --- Einstiegstipps und FAQ je Stadt (aus den Daten der Stadt erzeugt) ---
+    local_txt=CITY_LOCAL.get(city,'')
+    leute_l=[e for e in items if e['c']=='leute']
+    top3=[CAT[c] for c,_ in collections.Counter(e['c'] for e in items).most_common(3)]
+    names3=[e['n'] for e in items[:3]]
+    if leute_l: g1=f'Für den Start eignen sich offene Treffs wie {join_de([e["n"] for e in leute_l[:3]])}. Sie sind darauf ausgelegt, dass Neue vorbeikommen.'
+    else: g1=f'Für den Start eignen sich Gruppen mit festem Rhythmus, etwa aus den Bereichen {join_de(top3)}. Dort siehst du jede Woche dieselben Leute.'
+    g2=(f'Im Kalender sind {len(_wk)} Gruppen mit festen, wiederkehrenden Terminen für {city} eingetragen.') if _wk else ''
+    gchips=''.join('<a class="chip" href="/%s/%s/">%s</a>'%(slug,c,E(CATINFO[c][0])) for c in ('leute','spiele','sprachen','outdoor','sport') if (city,c) in HAS)
+    if city in RUNC: gchips+='<a class="chip" href="/%s/run-clubs/">Run Clubs in %s</a>'%(slug,E(city))
+    guide=(f'<section class="csec" id="anschluss"><h2>So findest du in {E(city)} Anschluss</h2><p class="lede" style="max-width:62ch">{E(g1)} {E(g2)}</p>'
+      +(f'<div class="chips" style="margin:14px 0">{gchips}</div>' if gchips else '')
+      +'<p class="note">Mehr Tipps: <a href="/ratgeber/freunde-finden-nach-dem-umzug/">Freunde finden nach dem Umzug</a>, <a href="/ratgeber/stammtisch-finden-und-hingehen/">Allein zum Stammtisch</a> und <a href="/ratgeber/neu-in-der-stadt-leute-kennenlernen/">Neu in der Stadt: 9 Wege, Leute kennenzulernen</a>.</p></section>')
+    cq=[(f'Wie lerne ich in {city} neue Leute kennen?',f'Am besten über Gruppen mit festem Rhythmus. In {city} stehen {len(items)} Einträge im Verzeichnis, darunter {join_de(names3)}. Geh mehrmals zur selben Gruppe, dann wirst du schnell zum bekannten Gesicht.'),
+        (f'Gibt es in {city} Stammtische und Treffs für Neue?',(f'Ja, im Verzeichnis stehen {len(leute_l)} Gruppen in der Kategorie Neue Leute, zum Beispiel {join_de([e["n"] for e in leute_l[:3]])}.') if leute_l else f'Aktuell sind in {city} nur wenige offene Treffs für Neue eingetragen. Gruppen aus Sport, Spielen oder Sprachen sind ein guter Einstieg. Du kannst einen Stammtisch eintragen lassen oder selbst einen starten.'),
+        (f'Welche Themen gibt es in {city} besonders häufig?',f'Am häufigsten sind im Verzeichnis die Kategorien {join_de(top3)}. Alle Themen findest du oben auf dieser Seite.'),
+        (f'Wie aktuell sind die Einträge für {city}?','Wir prüfen die Links alle zwei Wochen automatisch. Instagram und Facebook rufen wir dabei nicht automatisch ab, deshalb prüfe Termine bitte vor dem Besuch bei der Community.')]
+    cfaq='<section class="csec" id="faq"><h2>Häufige Fragen zu %s</h2><div class="faq">%s</div></section>'%(E(city),''.join('<details><summary>%s</summary><p>%s</p></details>'%(E(q),E(a)) for q,a in cq))
     weekbox=('<section class="csec weekbox" id="woche" data-city="%s" hidden><h2>Diese Woche in %s</h2><div class="weeklist" id="weekList"></div><p class="note" style="margin-top:14px"><a href="/kalender/?stadt=%s">Ganzen Kalender für %s ansehen</a></p><script type="application/json" id="weekData">%s</script></section>'%(E(city),E(city),slug,E(city),json.dumps(_wk,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))) if _wk else ''
     cp=POSTCITY.get(city,[])
     newsbox=('<section class="csec" id="aktuell"><h2>Aktuelles aus %s</h2><ul class="rows">%s</ul><p class="note" style="margin-top:14px"><a href="/%s/aktuell/">Alle Beiträge aus %s</a></p></section>'%(E(city),''.join('<li class="row"><div class="rb"><h3><a href="/aktuell/%s/">%s</a></h3><div class="sub">%s</div></div></li>'%(p['slug'],E(p['title']),E(fdate(p['date']))) for p in cp[:3]),slug,E(city))) if cp else ''
@@ -329,14 +352,15 @@ for city,slug in cities:
     near=[(n,s) for n,s in cities[:14] if n!=city][:12]
     others=''.join('<a class="cityb" href="/%s/"><span>%s</span><i>%d</i></a>'%(s,E(n),len(by_city[n])) for n,s in near)
     body=f'''<nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a><span>/</span><a href="/staedte/">Städte</a><span>/</span><span>{E(city)}</span></nav>
-<div class="pagehead" style="padding-top:24px"><h1 class="page-title" style="margin-top:0">Communities in {E(city)}</h1><p class="lede">{E(intro[0])}</p>{('<p class="lede">%s</p>'%E(intro[1])) if intro[1] else ''}<div class="catnav" aria-label="Kategorien in {E(city)}">{nav}</div></div>
-{weekbox}{newsbox}{secs}
+<div class="pagehead" style="padding-top:24px"><h1 class="page-title" style="margin-top:0">Communities in {E(city)}</h1><p class="lede">{E(intro[0])}</p>{('<p class="lede">%s</p>'%E(intro[1])) if intro[1] else ''}{('<p class="lede">%s</p>'%E(local_txt)) if local_txt else ''}<div class="catnav" aria-label="Kategorien in {E(city)}">{nav}</div></div>
+{weekbox}{newsbox}{guide}{secs}{cfaq}
 <section class="section" style="border-bottom:0"><div class="band"><div><h2>Deine Community fehlt in {E(city)}?</h2><p>Trag sie ein, damit andere sie finden.</p></div><a class="btn" href="/kontakt/?thema=eintragen">Anfrage senden</a></div></section>
 <section class="section" style="border-bottom:0;padding-top:0"><div class="section-head"><div><span class="eyebrow">Weitere Städte</span></div><a class="btn ghost sm" href="/staedte/">Alle Städte</a></div><div class="citygrid">{others}</div></section>'''
     desc=f'{len(items)} Communities in {city}: {", ".join(CAT[c] for c in list(cats)[:3])} und mehr. Finde Gruppen und Gleichgesinnte in deiner Stadt.'
     ld=[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":DOMAIN+"/"},{"@type":"ListItem","position":2,"name":"Städte","item":DOMAIN+"/staedte/"},{"@type":"ListItem","position":3,"name":city,"item":f"{DOMAIN}/{slug}/"}]},
-        {"@context":"https://schema.org","@type":"ItemList","name":f"Communities in {city}","numberOfItems":len(items),"itemListElement":[{"@type":"ListItem","position":k+1,"name":e['n'],**({"url":e['l']} if e['l'] else {})} for k,e in enumerate(items[:50])]}]
-    w(f'{slug}/index.html',layout('staedte',f'/{slug}/',f'Communities in {city} | FindeDeineLeute.de',desc,body,jsonld=ld))
+        {"@context":"https://schema.org","@type":"ItemList","name":f"Communities in {city}","numberOfItems":len(items),"itemListElement":[{"@type":"ListItem","position":k+1,"name":e['n'],**({"url":e['l']} if e['l'] else {})} for k,e in enumerate(items[:50])]},
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in cq]}]
+    w(f'{slug}/index.html',layout('staedte',f'/{slug}/',f'Communities in {city}: {len(items)} Gruppen, Stammtische und Treffs | FindeDeineLeute.de',desc,body,jsonld=ld))
 
 
 # ---------- STADT x THEMA ----------
@@ -355,6 +379,12 @@ for city,slug in cities:
         info=CATINFO[cid]; label=info[0]
         l=sorted(COMBO[(city,cid)],key=lambda e:(-e['q'],e['n'].lower()))
         n=len(l)
+        _ct={'leute':('Leute kennenlernen in %s','Leute kennenlernen in %s: %d Stammtische und Treffs'),
+             'spiele':('Spieleabende und Brettspiele in %s','Spieleabende und Brettspielgruppen in %s: %d Gruppen'),
+             'sprachen':('Sprachtandem und Sprachcafé in %s','Sprachtandem und Sprachcafé in %s: %d Treffs'),
+             'outdoor':('Wandergruppen und Outdoor in %s','Wandergruppen und Outdoor in %s: %d Gruppen')}.get(cid)
+        h1t=(_ct[0]%city) if _ct else f'{label} in {city}'
+        ttl=(_ct[1]%(city,n)) if _ct else f'{label} in {city}: {n} Gruppen und Communities'
         names=[e['n'] for e in l[:3]]
         pcnt=collections.Counter(e.get('p') for e in l if e.get('p'))
         plats=[PLAT[k] for k,_ in pcnt.most_common(3) if k in PLAT]
@@ -375,7 +405,7 @@ for city,slug in cities:
         oc=[(cn,cs) for cn,cs in cities if cn!=city and (cn,cid) in HAS][:12]
         ocg=''.join('<a class="cityb" href="/%s/%s/"><span>%s</span><i>%d</i></a>'%(cs,cid,E(cn),len(COMBO[(cn,cid)])) for cn,cs in oc)
         body=f'''<nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a><span>/</span><a href="/staedte/">Städte</a><span>/</span><a href="/{slug}/">{E(city)}</a><span>/</span><span>{E(label)}</span></nav>
-<div class="pagehead" style="padding-top:24px"><h1 class="page-title" style="margin-top:0">{E(label)} in {E(city)}</h1><p class="lede">{E(p1)}</p><p class="lede">{E(p2)}</p>{('<p class="lede">%s</p>'%extra_html) if extra_html else ''}</div>
+<div class="pagehead" style="padding-top:24px"><h1 class="page-title" style="margin-top:0">{E(h1t)}</h1><p class="lede">{E(p1)}</p><p class="lede">{E(p2)}</p>{('<p class="lede">%s</p>'%extra_html) if extra_html else ''}</div>
 <section class="csec"><h2>So gelingt der Einstieg</h2><p class="lede" style="max-width:62ch">{E(info[2])}</p></section>
 <section class="csec"><h2>Alle Gruppen ({n})</h2><ul class="rows">{''.join(row_html(e) for e in l)}</ul></section>
 <section class="csec"><h2>Häufige Fragen</h2><div class="faq">{faq}</div></section>
@@ -387,7 +417,7 @@ for city,slug in cities:
             {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in qa]}]
         desc=f'{n} Gruppen für {label} in {city}: {", ".join(names)} und mehr. Mit Einsteigertipps und Links zu allen Treffen.'
         path=f'/{slug}/{cid}/'
-        w(f'{slug}/{cid}/index.html',layout('staedte',path,f'{label} in {city}: {n} Gruppen und Communities | FindeDeineLeute.de',desc,body,jsonld=ld))
+        w(f'{slug}/{cid}/index.html',layout('staedte',path,ttl+' | FindeDeineLeute.de',desc,body,jsonld=ld))
         combo_pages.append(path)
 
 # ---------- STADT x RUN CLUBS ----------

@@ -558,4 +558,214 @@ Wechsle unterwegs ab und zu den Platz in der Gruppe, dann kommst du mit mehreren
 ## Sicherheit und Absprachen
 
 Teile deine Route oder die Gruppenabsprache mit jemandem, informiere dich über Wetter und Wegverhältnisse und geh bei Unsicherheit lieber eine kürzere Runde. Bei Bergtouren solltest du Erfahrung und Ausrüstung vorab mit der Leitung klären.'''),
+ dict(slug='freunde-finden-nach-dem-umzug', date='2026-12-06',
+  title='Freunde finden nach dem Umzug: ein Plan für die ersten 90 Tage',
+  desc='Neu in der Stadt und noch niemand da? Ein Plan für die ersten drei Monate: erste Kontakte, feste Termine und wie aus Bekannten Freunde werden.',
+  lead='Nach einem Umzug fehlt nicht nur das gewohnte Umfeld, sondern auch die Routine, in der Freundschaften früher von selbst entstanden. Mit einem einfachen Plan holst du dir beides Schritt für Schritt zurück.',
+  body='''## Warum es am Anfang so schwer ist
+
+In der alten Stadt kanntest du Leute durch Schule, Studium, Job oder gemeinsame Freunde. Nach dem Umzug fällt das alles weg, und niemand erwartet dich irgendwo. Das ist normal und sagt nichts über dich. Es hilft, die ersten Monate wie ein Projekt zu behandeln: mit kleinen, machbaren Schritten statt mit dem Ziel, sofort neue beste Freunde zu finden.
+
+## Woche 1 bis 2: Orientieren
+
+Schau dir an, was es in deiner Stadt gibt, und suche dir zwei oder drei Gruppen aus, die zu dir passen. In der [Städteübersicht](/staedte/) findest du alle Communities nach Stadt und Thema. Wähle bewusst Treffen, die regelmäßig stattfinden, zum Beispiel ein wöchentlicher Lauftreff oder ein monatlicher Stammtisch. Einmalige Events sind schön, aber du siehst dort selten dieselben Leute wieder.
+
+Trag dir die Termine direkt in den Kalender ein. Was dort steht, passiert eher, als was du dir nur vornimmst.
+
+## Woche 3 bis 6: Feste Termine aufbauen
+
+Geh mehrmals zur selben Gruppe. Menschen werden uns vertraut, wenn wir sie wiedersehen, und genau das macht den Unterschied zwischen einem netten Abend und einer Bekanntschaft. Nach dem dritten Besuch kennt man dein Gesicht, nach dem fünften wirst du vermisst.
+
+Sag beim ersten Mal ruhig, dass du neu in der Stadt bist. Die meisten reagieren freundlich und stellen dich anderen vor. Gruppen speziell für Zugezogene findest du in der Kategorie [Neue Leute](/entdecken/?kategorie=leute).
+
+## Woche 7 bis 12: Aus Bekannten Freunde machen
+
+Jetzt geht es darum, den nächsten kleinen Schritt zu machen. Schlag nach dem Treffen einen Kaffee vor, frag jemanden, ob er oder sie nächste Woche mitkommt, oder lade zwei, drei Leute zu einem einfachen Abendessen ein. Nicht jede Einladung wird angenommen, das gehört dazu. Wichtig ist, dass du es regelmäßig versuchst.
+
+Freundschaften entstehen, wenn Menschen wiederholt Zeit miteinander verbringen und dabei etwas Persönliches teilen. Einen guten Überblick dazu gibt der Beitrag [Kleine Kontakte, große Wirkung](/ratgeber/kleine-kontakte-grosse-wirkung/).
+
+## Wenn es nicht gleich klickt
+
+Nicht jede Gruppe passt. Wenn du nach drei Besuchen kein gutes Gefühl hast, probiere die nächste. Das ist kein Scheitern, sondern Auswahl. Halte lieber zwei Gruppen parallel am Laufen, als dich auf eine einzige zu verlassen.
+
+Wenn dir der erste Schritt vor Ort schwerfällt, hilft ein Umweg über das Netz. Lokale Gruppen auf Discord, Telegram oder Reddit zeigen, wer in deiner Stadt aktiv ist. Wie das gut klappt, steht in [Online-Communities richtig nutzen](/ratgeber/online-communities-richtig-nutzen/).
+
+## Typische Stolpersteine
+
+Viele warten darauf, dass jemand sie anspricht. Besser ist es, selbst die erste Frage zu stellen, zum Beispiel wie lange jemand schon dabei ist. Andere sagen nach einem anstrengenden Tag ab und kommen dann nie in den Rhythmus. Setze dir deshalb eine kleine Regel: Du gehst hin und darfst nach einer Stunde wieder gehen. Meist bleibt man dann doch länger.
+
+Mehr Mut für den ersten Besuch findest du in [Allein zum ersten Treffen](/ratgeber/allein-zum-ersten-treffen/).'''),
+ dict(slug='stammtisch-finden-und-hingehen', date='2026-12-06',
+  title='Allein zum Stammtisch: so klappt der erste Besuch',
+  desc='Was ein Stammtisch ist, wie du einen in deiner Stadt findest und wie du beim ersten Mal ohne Bauchweh ins Gespräch kommst.',
+  lead='Ein Stammtisch ist eine der einfachsten Arten, neue Leute kennenzulernen: Man trifft sich regelmäßig am selben Ort, und wer neu ist, setzt sich einfach dazu. Hier steht, wie du einen findest und wie der erste Abend gelingt.',
+  body='''## Was ist ein Stammtisch?
+
+Ein Stammtisch ist ein fester, wiederkehrender Treffpunkt, meist in einer Kneipe, einem Café oder Restaurant. Es gibt keine Mitgliedschaft und kein Programm. Man bestellt etwas, unterhält sich und geht, wann man möchte. Neben allgemeinen Stammtischen für Zugezogene gibt es viele zu bestimmten Themen, etwa für Sprachen, Technik, Fotografie, Gründerinnen und Gründer oder bestimmte Hobbys.
+
+## So findest du einen Stammtisch in deiner Stadt
+
+Am schnellsten geht es über ein Verzeichnis. Wähle in der [Städteübersicht](/staedte/) deine Stadt und schau in die Kategorie Neue Leute. Dort stehen Stammtische und offene Treffs mit Rhythmus und, wenn bekannt, Treffpunkt. Zusätzlich lohnt sich ein Blick in lokale Gruppen auf Meetup, Discord oder Telegram, weil dort oft kurzfristig Termine geteilt werden.
+
+Prüfe vor dem Besuch kurz, ob das Treffen noch stattfindet. Termine verschieben sich, und manche Gruppen pausieren im Sommer oder rund um Feiertage.
+
+## Vor dem ersten Besuch
+
+Lies dir die Beschreibung durch und schau, ob es ein Thema gibt. Bei offenen Stammtischen brauchst du keine Vorbereitung. Überlege dir nur zwei, drei Sätze über dich, zum Beispiel was du beruflich machst, seit wann du in der Stadt bist und was du gern in deiner Freizeit tust. Dann hast du bei der Frage, was dich herführt, sofort eine Antwort.
+
+Plane Zeit ein, um in Ruhe anzukommen. Wer pünktlich oder ein paar Minuten früher da ist, findet leichter einen Platz und ist nicht plötzlich der Letzte, der sich an einen vollen Tisch setzt.
+
+## Am Abend selbst
+
+Sag beim Ankommen, dass du zum ersten Mal da bist. Meist gibt es jemanden, der sich als Organisator zu erkennen gibt oder dich an den Tisch holt. Setz dich lieber zu einer kleinen Gruppe als in eine Ecke. Zuhören zählt genauso wie reden, und niemand erwartet, dass du die Unterhaltung führst.
+
+Gute Gesprächseinstiege sind einfache Fragen:
+- Wie lange seid ihr schon dabei?
+- Was hat euch hierher gebracht?
+- Gibt es in der Stadt einen Ort, den man unbedingt kennen sollte?
+
+Du darfst auch nach einer Stunde wieder gehen. Das ist völlig in Ordnung und senkt den Druck deutlich.
+
+## Danach: dranbleiben
+
+Ein Stammtisch wirkt, weil man sich wiedersieht. Geh deshalb mindestens drei Mal hin, bevor du entscheidest, ob er zu dir passt. Beim zweiten Besuch kennst du schon ein paar Gesichter, beim dritten wirst du begrüßt. Tausche mit ein oder zwei Leuten Kontaktdaten aus und schlag vor, sich mal außerhalb des Stammtischs zu treffen.
+
+Wenn kein passender Stammtisch existiert, kannst du selbst einen starten. Wie das geht, erklärt der Beitrag [Eigene Community starten](/ratgeber/eigene-community-starten/). Mehr Mut für den ersten Termin gibt dir [Allein zum ersten Treffen](/ratgeber/allein-zum-ersten-treffen/).'''),
+ dict(slug='brettspielgruppe-finden-und-einsteigen', date='2026-12-06',
+  title='Spieleabend und Brettspielgruppe finden: Einstieg ohne Vorkenntnisse',
+  desc='So findest du Spieleabende, Brettspielcafés und Rollenspielrunden in deiner Stadt und kommst auch ohne Regelkenntnisse leicht dazu.',
+  lead='Beim Spielen sitzt man zusammen am Tisch, hat ein gemeinsames Ziel und kommt ganz nebenbei ins Gespräch. Deshalb sind Spieleabende ein guter Weg, neue Leute kennenzulernen, auch wenn du nicht gern small talkst.',
+  body='''## Welche Arten von Spielgruppen gibt es?
+
+Offene Spieleabende sind der einfachste Einstieg. Man kommt vorbei, setzt sich an einen Tisch und spielt mit, was gerade gespielt wird. Häufig gibt es dort Spielesammlungen, und jemand erklärt dir ein Spiel. Dazu kommen Brettspielcafés, feste Runden für Strategie oder Kartenspiele, Schachtreffs, Quizabende sowie Pen-and-Paper- und Tabletop-Gruppen. Die letzten beiden treffen sich oft regelmäßig in derselben Besetzung, hier lohnt sich eine kurze Nachfrage, ob neue Leute willkommen sind.
+
+## So findest du eine Gruppe
+
+In unserem Verzeichnis findest du Spielgruppen in der Kategorie [Brett- und Rollenspiele](/entdecken/?kategorie=spiele). Wähle dort deine Stadt, dann siehst du Treffzeiten und Links. Ergänzend hilft ein Blick in lokale Spieleläden, Cafés und Discord-Server, denn dort hängen oft Termine für Runden aus. Manche Gruppen sind vor allem online aktiv, das ist ein guter Weg für den ersten Kontakt.
+
+## Muss ich die Regeln schon kennen?
+
+Nein. Gerade offene Spieleabende leben davon, dass auch Neue mitspielen. Sag beim Ankommen, dass du neu bist, dann setzt man dich an einen Einsteigertisch oder erklärt dir ein Spiel. Gute Einstiegsspiele sind meist kurz, haben wenige Regeln und lassen sich gut in der Gruppe spielen.
+
+Wenn du Sorge hast, dass du den Ablauf aufhältst, sag es einfach offen. Die meisten Spielerinnen und Spieler erklären gern und freuen sich über frisches Blut.
+
+## Was solltest du mitbringen?
+
+Meist nichts. Spiele werden gestellt oder von anderen mitgebracht. Wenn du ein Lieblingsspiel hast, kannst du es mitnehmen und vorschlagen, das ist ein guter Gesprächsanlass. Informiere dich vorab, ob am Ort etwas bestellt werden muss, etwa in einem Café oder einer Bar.
+
+## So kommst du leichter ins Gespräch
+
+Das Spiel liefert die Themen. Du kannst nach Tipps zu Spielen fragen, was jemand zuletzt Gutes gespielt hat oder wie die Gruppe zusammengefunden hat. Wechsle zwischendurch den Tisch, dann lernst du mehr Menschen kennen. Und bleib ruhig noch eine Runde länger, denn am Ende des Abends wird meist am meisten geredet.
+
+## Bei Rollenspielrunden
+
+Pen-and-Paper-Runden brauchen etwas mehr Verbindlichkeit, weil die Geschichte über mehrere Abende läuft. Viele Gruppen bieten deshalb einzelne Probeabende oder Einsteigerrunden an. Frag vorab, ob ein Testabend möglich ist und ob du dafür etwas vorbereiten sollst.
+
+Mehr Ideen für den Einstieg findest du in [Neu in der Stadt: 9 Wege, Leute kennenzulernen](/ratgeber/neu-in-der-stadt-leute-kennenlernen/).'''),
+ dict(slug='sprachtandem-und-sprachcafe-finden', date='2026-12-06',
+  title='Sprachtandem und Sprachcafé finden: Sprache üben und Leute kennenlernen',
+  desc='Wie du ein Sprachtandem oder ein Sprachcafé in deiner Stadt findest, wie ein Treffen abläuft und worauf du beim ersten Mal achten solltest.',
+  lead='Eine Sprache lernt man am besten im Gespräch, und nebenbei lernst du Menschen aus ganz verschiedenen Ländern kennen. Tandems und Sprachcafés sind dafür ein einfacher, lockerer Weg.',
+  body='''## Tandem, Sprachcafé, Stammtisch: Was ist der Unterschied?
+
+Beim **Tandem** treffen sich zwei Personen, die jeweils die Muttersprache der anderen lernen. Man spricht abwechselnd in beiden Sprachen und hilft sich gegenseitig. Ein **Sprachcafé** ist ein offenes Treffen mit mehreren Leuten, oft mit Tischen für verschiedene Sprachen. Ein **Sprachstammtisch** funktioniert ähnlich, ist aber meist an einem festen Ort und Termin, zum Beispiel einmal im Monat in einer Kneipe.
+
+Für den Einstieg eignet sich ein Sprachcafé am besten, weil du dort mehrere Menschen triffst und kein Gespräch zu zweit führen musst.
+
+## So findest du Treffen in deiner Stadt
+
+In unserem Verzeichnis gibt es die Kategorie [Sprachen und Austausch](/entdecken/?kategorie=sprachen). Wähle dort deine Stadt, dann findest du Sprachcafés, Tandem-Treffs und Stammtische mit Terminen. Auch Volkshochschulen, Unis und internationale Zentren bieten oft offene Treffen an. Online gibt es Tandem-Plattformen und Gruppen auf Discord und Telegram, die ersten Kontakt herstellen.
+
+## Welches Niveau brauchst du?
+
+Die meisten Sprachtreffs sind für alle Niveaus offen. Einsteiger sind willkommen, und oft gibt es Tische für verschiedene Stufen. Wichtig ist nicht Perfektion, sondern dass du ins Sprechen kommst. Fehler gehören dazu, und die anderen Teilnehmenden kennen das aus eigener Erfahrung.
+
+## So läuft ein gutes Tandem
+
+Vereinbart von Anfang an, wie die Zeit aufgeteilt wird. Eine einfache Regel: die erste Hälfte in der einen Sprache, die zweite Hälfte in der anderen. Legt fest, ob ihr Fehler sofort korrigieren wollt oder lieber am Ende gesammelt. Bereite zwei, drei Themen vor, etwa Alltag, Reisen oder Essen, falls das Gespräch stockt.
+
+Triff dich für das erste Mal an einem öffentlichen Ort, zum Beispiel in einem Café. Das ist angenehm für beide und gibt dem Treffen einen entspannten Rahmen.
+
+## Tipps für den ersten Besuch
+
+Komm ohne Erwartung, alles perfekt zu sprechen. Sag, in welcher Sprache du üben möchtest, und frag, wer dieselbe Sprache spricht. Stell offene Fragen, etwa wie jemand in die Stadt gekommen ist oder was ihm hier gefällt. Und bleib dran: Wer ein paar Mal wiederkommt, merkt schnell Fortschritte und hat bald bekannte Gesichter am Tisch.
+
+## Warum das auch für neue Kontakte gut ist
+
+Weil das Üben der Sprache der Anlass ist, entsteht kein Druck, interessant sein zu müssen. Die Sprache liefert Gesprächsstoff, und viele Teilnehmende sind selbst neu in der Stadt. Genau das macht Sprachtreffs zu einem guten Ort für erste Kontakte. Mehr Ideen findest du in [Neu in der Stadt: 9 Wege, Leute kennenzulernen](/ratgeber/neu-in-der-stadt-leute-kennenlernen/).'''),
+ dict(slug='remote-arbeiten-anschluss-finden', date='2026-12-06',
+  title='Remote arbeiten und Anschluss finden: Tipps gegen Einsamkeit im Homeoffice',
+  desc='Wer von zu Hause oder unterwegs arbeitet, trifft schnell zu wenige Menschen. Ideen für Coworking, Gruppen am Feierabend und gemeinsames Wohnen auf Zeit.',
+  lead='Remote zu arbeiten bringt Freiheit, aber auch weniger zufällige Begegnungen. Wer allein vor dem Laptop sitzt, braucht bewusst gewählte Kontakte. Diese Ideen helfen, Alltag und Anschluss zu verbinden.',
+  body='''## Warum fehlt im Homeoffice oft der Anschluss?
+
+Im Büro entstehen Gespräche nebenbei: an der Kaffeemaschine, in der Mittagspause, auf dem Flur. Im Homeoffice fällt das weg. Man arbeitet konzentriert, ist aber den ganzen Tag allein. Das fühlt sich anfangs ruhig an, kann aber mit der Zeit drücken. Besonders schwer ist es, wenn du zusätzlich neu in einer Stadt bist oder viel reist.
+
+## Schaffe feste Orte und Zeiten
+
+Menschen brauchen Rhythmus. Plane deshalb bewusst Termine mit anderen ein, zum Beispiel einen festen Coworking-Tag pro Woche, eine Mittagsrunde oder ein gemeinsames Frühstück. Viele Cafés und Coworking-Spaces haben offene Tage, an denen man ohne Mitgliedschaft vorbeischauen kann. Die gleichen Gesichter siehst du dort mit der Zeit immer wieder.
+
+## Gruppen am Feierabend
+
+Gleichzeitig hilft alles, was nach der Arbeit stattfindet: ein Lauftreff, ein Spieleabend, ein Stammtisch oder ein Kurs. Wähle etwas, das sich von deinem Arbeitsalltag unterscheidet und bei dem du nicht über Arbeit sprechen musst. In unserem Verzeichnis findest du Gruppen nach Stadt und Thema in der [Städteübersicht](/staedte/). Besonders gut passen feste, wöchentliche Treffen, weil sie deinen Tag strukturieren.
+
+## Online und vor Ort verbinden
+
+Remote-Communities auf Discord, Slack oder Telegram sind eine gute Ergänzung, ersetzen aber das persönliche Treffen nicht. Nutze sie, um Menschen in deiner Stadt zu finden und Treffen zu verabreden. Wie du Online-Gruppen sinnvoll nutzt, erklärt der Beitrag [Online-Communities richtig nutzen](/ratgeber/online-communities-richtig-nutzen/).
+
+## Gemeinsam wohnen und arbeiten auf Zeit
+
+Wer ortsunabhängig arbeitet, kann seinen Alltag auch mit anderen teilen: für ein paar Wochen, für einige Monate oder dauerhaft. In einem gemeinsamen Haus arbeitet man nebeneinander, kocht abends zusammen und unternimmt am Wochenende etwas. Das ist Urlaub, Workation oder Alltag in Gesellschaft, je nachdem, wie lange du bleibst. Genau dafür bauen wir [Community Houses](/community-houses/) auf: Wir bringen Menschen zusammen, die vom Alter, den Interessen und der Dauer her zueinander passen.
+
+## Kleine Gewohnheiten, die helfen
+
+- Nimm dir jeden Tag mindestens eine Begegnung mit einem Menschen vor, auch wenn es nur ein Gespräch beim Bäcker ist.
+- Verabrede dich zu einem Video-Arbeitstermin mit jemandem, der ebenfalls remote arbeitet. Man arbeitet still nebeneinander und plaudert in den Pausen.
+- Geh mittags raus, auch für zehn Minuten.
+- Sag Einladungen zu, wenn du zögerst. Die zweite kommt oft nur nach der ersten Zusage.
+
+Wenn du merkst, dass dich die Einsamkeit stark belastet, lies auch den Beitrag [Einsamkeit: den Teufelskreis durchbrechen](/ratgeber/einsamkeit-teufelskreis-durchbrechen/).'''),
+ dict(slug='leute-kennenlernen-ohne-alkohol', date='2026-12-06',
+  title='Leute kennenlernen ohne Alkohol: 8 Ideen für entspannte Treffen',
+  desc='Du trinkst nicht oder nur selten und suchst trotzdem Anschluss? Acht Ideen für Treffen, bei denen Alkohol keine Rolle spielt, und wie du dich dort wohlfühlst.',
+  lead='Viele Treffs drehen sich um Bars und Kneipen. Das schreckt manche ab, die keinen Alkohol trinken oder einfach lieber etwas anderes unternehmen. Dabei gibt es viele Formate, bei denen man gut ins Gespräch kommt.',
+  body='''## 1. Sport und Bewegung
+
+Lauftreffs, Radgruppen, Yoga oder Klettern verbinden, und man redet nebenbei. Viele Gruppen sind für Einsteiger gedacht. Schau in die Kategorie [Sport und Fitness](/entdecken/?kategorie=sport) und finde deinen Rhythmus.
+
+## 2. Wandern und Spazierengehen
+
+Draußen fällt das Gespräch leichter, weil man nebeneinander statt gegenübersitzt. Wandergruppen und Spaziertreffs gibt es für jedes Tempo. Tipps dazu stehen in [Wandergruppen finden](/ratgeber/wandergruppen-finden/).
+
+## 3. Brett- und Kartenspiele
+
+Spieleabende liefern Gesprächsstoff und ein gemeinsames Ziel. Getränke spielen dort eine Nebenrolle. Mehr dazu in [Spieleabend und Brettspielgruppe finden](/ratgeber/brettspielgruppe-finden-und-einsteigen/).
+
+## 4. Kreative Treffs und Workshops
+
+Zeichnen, Töpfern, Nähen, Fotografieren: Wer gemeinsam etwas macht, hat sofort ein Thema. Beliebt sind offene Zeichenrunden und Handwerkstreffs. Dein Einstieg ist die Kategorie [Kunst und Handwerk](/entdecken/?kategorie=kunst).
+
+## 5. Sprachcafés
+
+Beim Sprachcafé trinkt man Kaffee oder Tee und übt eine Sprache. Der Fokus liegt auf dem Gespräch. Lies dazu auch [Sprachtandem und Sprachcafé finden](/ratgeber/sprachtandem-und-sprachcafe-finden/).
+
+## 6. Ehrenamt und Gemeinschaftsprojekte
+
+Gemeinschaftsgarten, Repair Café oder Tierschutz: Beim gemeinsamen Anpacken entstehen Gespräche von allein, und du bist gleichzeitig nützlich.
+
+## 7. Frühstücks- und Brunchtreffs
+
+Treffen am Vormittag haben meist eine ruhigere Atmosphäre als abendliche Kneipenrunden. Manche Gruppen laden zum gemeinsamen Frühstück oder Kaffeetrinken ein, andere zu einem Spaziergang mit anschließendem Brunch.
+
+## 8. Lesekreise und Buchclubs
+
+Ein Buch gibt den Rahmen vor, und man lernt Menschen mit ähnlichen Interessen kennen. Die Treffen finden oft in Cafés oder Buchläden statt.
+
+## Wie gehst du mit der Frage um, was du trinkst?
+
+Bestelle einfach, was du möchtest, ohne dich zu erklären. Ein Wasser, eine Schorle oder ein alkoholfreies Bier fällt in den meisten Gruppen gar nicht auf. Wenn jemand nachfragt, reicht ein kurzes, freundliches Nein danke. Wenn du magst, kannst du ergänzen, dass du gerade gern klar bleibst. Die meisten Leute interessiert das deutlich weniger, als man vorher denkt.
+
+Wenn du unsicher bist, ob ein Treffen alkoholfrei funktioniert, frag vorab bei den Organisatoren nach oder lies die Beschreibung. Viele Gruppen schreiben ausdrücklich dazu, dass jede und jeder willkommen ist.
+
+Weitere Wege zum Anschluss findest du in [Neu in der Stadt: 9 Wege, Leute kennenzulernen](/ratgeber/neu-in-der-stadt-leute-kennenlernen/).'''),
 ]
