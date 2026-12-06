@@ -85,7 +85,7 @@ def layout(key,path,title,desc,body,extra_head='',noindex=False,jsonld=None):
 <footer>
 <div><b style="font-family:var(--f-display);font-size:18px;font-weight:500;color:var(--ink)">FindeDeineLeute.de</b><p style="margin-top:10px;max-width:34ch">Das Verzeichnis für Communities in allen deutschen Großstädten und online.</p></div>
 <div class="cols">
-<div><h4>Entdecken</h4><ul><li><a href="/entdecken/">Alle Communities</a></li><li><a href="/staedte/">Alle Städte</a></li><li><a href="/online/">Online-Communities</a></li><li><a href="/ratgeber/">Ratgeber</a></li><li><a href="/aktuell/">Aktuell</a></li><li><a href="/kalender/">Kalender</a></li><li><a href="/merkliste/">Merkliste</a></li><li><a href="/auswertung/">Auswertung</a></li></ul></div>
+<div><h4>Entdecken</h4><ul><li><a href="/entdecken/">Alle Communities</a></li><li><a href="/staedte/">Alle Städte</a></li><li><a href="/online/">Online-Communities</a></li><li><a href="/ratgeber/">Ratgeber</a></li><li><a href="/aktuell/">Aktuell</a></li><li><a href="/kalender/">Kalender</a></li><li><a href="/community-houses/">Community Houses</a></li><li><a href="/merkliste/">Merkliste</a></li><li><a href="/auswertung/">Auswertung</a></li></ul></div>
 <div><h4>Städte</h4><ul>{topc}</ul></div>
 <div><h4>Mehr</h4><ul><li><a href="/ueber-uns/">Über uns</a></li><li><a href="/newsletter/">Newsletter</a></li><li><a href="/ki/">KI &amp; AI</a></li><li><a href="/presse/">Presse</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li><li><button type="button" class="linkbtn" data-consent-open>Cookie-Einstellungen</button></li></ul></div>
 </div>
@@ -567,6 +567,59 @@ w('kontakt/index.html',layout('kontakt','/kontakt/','Anfrage und Kontakt | Finde
 # ---------- Weiterleitung alter Terminseite ----------
 w('termin/index.html','<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Weiterleitung</title><link rel="canonical" href="'+DOMAIN+'/kontakt/"><meta http-equiv="refresh" content="0; url=/kontakt/"></head><body><p><a href="/kontakt/">Weiter zur Anfrage</a></p></body></html>')
 
+# ---------- COMMUNITY HOUSES ----------
+try: HOUSES=json.load(open(ROOT+'/data/houses.json',encoding='utf8'))
+except Exception: HOUSES=[]
+def house_card(h):
+    meta=' · '.join(x for x in [h.get('ort',''),h.get('dauer',''),h.get('plaetze','')] if x)
+    link=('<a class="btn ghost sm" href="%s" target="_blank" rel="noopener noreferrer">Zur Seite des Hauses</a>'%E(h['url'])) if h.get('url') else ''
+    return '<article class="card"><h3>%s</h3><p class="sub">%s</p><p>%s</p><p class="note">Alter: %s. Interessen: %s</p>%s</article>'%(E(h.get('name','')),E(meta),E(h.get('beschreibung','')),E(h.get('alter','gemischt')),E(h.get('interessen','')),link)
+if HOUSES:
+    houses_html='<div class="grid">%s</div>'%''.join(house_card(h) for h in HOUSES)
+else:
+    houses_html='<p class="lede">Hier erscheinen die ersten Häuser, sobald sie eingetragen sind. Du betreibst eines oder planst eines? Schick uns unten eine Anfrage als Host.</p>'
+ch=f"""<div class="pagehead"><span class="eyebrow">Neu: Community Houses</span><h1 class="page-title">Gemeinsam wohnen, arbeiten und Zeit verbringen</h1>
+<p class="page-sub">Community Houses sind Häuser, in denen Menschen für einige Wochen, für 1 bis 6 Monate oder dauerhaft zusammenleben. Zum Beispiel ein gemietetes Haus am Meer, in dem ein paar Leute remote arbeiten, abends zusammen kochen und am Wochenende etwas unternehmen. Wir bringen Menschen zusammen, die zueinander passen.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a class="btn primary" href="#chBox">Interesse anmelden</a><a class="btn ghost" href="#haeuser">Häuser ansehen</a></div></div>
+<section class="csec"><h2>Warum Community Houses?</h2>
+<div class="prose-l" style="max-width:760px"><p class="lede">Wer allein lebt, remote arbeitet oder in einer neuen Stadt ankommt, findet nicht von selbst Anschluss. Ein gemeinsames Haus löst das auf natürliche Weise: Man isst zusammen, arbeitet nebeneinander und teilt den Alltag. Das wirkt Einsamkeit entgegen. Es ist für Singles ein guter Weg, entspannt neue Leute kennenzulernen, aber genauso für alle anderen, die gern in Gesellschaft leben.</p></div></section>
+<section class="csec"><h2>So kann ein Community House aussehen</h2>
+<div class="grid">
+<article class="card"><h3>Kurz und intensiv</h3><p>Eine bis vier Wochen Urlaub oder Workation, zum Beispiel ein gemeinsam gemietetes Ferienhaus im Ausland.</p></article>
+<article class="card"><h3>1 bis 6 Monate</h3><p>Eine Zeit auf Probe für Remote-Arbeitende und Digitale Nomaden, in einem Land oder einer Stadt deiner Wahl.</p></article>
+<article class="card"><h3>Langfristig</h3><p>Eine feste Haus-WG mit Freunden, Kolleginnen und neuen Leuten, die über Jahre zusammenwächst.</p></article>
+</div></section>
+<section class="csec"><h2>Wie wir auf gutes Zusammenpassen achten</h2>
+<div class="prose-l" style="max-width:760px"><p class="lede">Ein Haus funktioniert, wenn die Menschen darin grob zusammenpassen. Deshalb fragen wir wenige, wichtige Dinge ab und stellen Gruppen nicht wahllos zusammen:</p>
+<ul class="rows"><li class="row"><div class="rb"><h3>Alter</h3><div class="sub">Eine grobe Überschneidung, damit Lebensphase und Rhythmus zusammenpassen. Du entscheidest, ob ähnlich oder gemischt.</div></div></li>
+<li class="row"><div class="rb"><h3>Interessen und Lebensstil</h3><div class="sub">Zum Beispiel Sport, Kochen, Musik, Natur oder ruhiges Arbeiten. Gemeinsame Interessen machen den Alltag leichter.</div></div></li>
+<li class="row"><div class="rb"><h3>Zeitraum, Ort und Arbeitsweise</h3><div class="sub">Wann, wie lange, in welchem Land, und ob du remote arbeitest oder Urlaub machst.</div></div></li></ul>
+<p class="note" style="margin-top:14px">Zu Beginn stellen wir die Vorschläge persönlich zusammen. Wir fragen nicht nach Beziehungsstatus oder anderen sehr persönlichen Dingen.</p></div></section>
+<section class="csec" id="haeuser"><h2>Häuser</h2>{houses_html}</section>
+<section class="csec"><h2>Ein Hinweis vorab</h2><p class="lede">FindeDeineLeute.de bringt Menschen zusammen, schließt aber keine Miet- oder Hausverträge ab und haftet nicht für Absprachen zwischen Bewohnern und Vermietern. Klärt Kosten, Hausregeln und Kündigung vor dem Einzug direkt miteinander, und lernt euch vorher in einem Videocall kennen.</p></section>
+<section class="csec"><div class="contact"><div><span class="eyebrow">Interesse anmelden</span><h2 class="page-title" style="font-size:28px">Sag uns, was du suchst.</h2>
+<p class="page-sub">Ob du ein Haus suchst, eines betreibst oder eines gründen möchtest: Mit deinen Angaben stellen wir passende Gruppen zusammen und melden uns per E-Mail.</p>
+<div class="faq"><details><summary>Was kostet das?</summary><p>Die Anmeldung ist kostenlos und unverbindlich. Kosten für ein Haus (Miete, Nebenkosten) teilen sich die Bewohner untereinander.</p></details>
+<details><summary>Brauche ich ein Haus oder eine Gruppe schon vorher?</summary><p>Nein. Du kannst dich einzeln anmelden. Wenn du schon Mitbewohner oder ein Haus hast, schreib das unten in die Nachricht.</p></details>
+<details><summary>Was passiert mit meinen Angaben?</summary><p>Sie gehen per E-Mail an uns und werden nur für das Zusammenstellen von Gruppen genutzt. Details stehen in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p></details></div></div>
+<div class="formcard" id="chBox"><form id="chForm" class="stack-f" novalidate>
+<div class="two"><div class="field"><label for="chName">Vorname</label><input class="input" id="chName" autocomplete="given-name"></div><div class="field"><label for="chMail">E-Mail</label><input class="input" id="chMail" type="email" autocomplete="email"></div></div>
+<div class="field"><label for="chRole">Ich bin</label><select class="select" id="chRole"><option value="Suchende/r">auf der Suche nach einem Haus oder einer Gruppe</option><option value="Host">Host und habe ein Haus oder plane eines</option><option value="Gründer/in">bereit, selbst ein Haus mit anderen zu gründen</option></select></div>
+<div class="two"><div class="field"><label for="chDauer">Wie lange?</label><select class="select" id="chDauer"><option>Kurz (1 bis 4 Wochen)</option><option selected>1 bis 6 Monate</option><option>Langfristig (ab 6 Monate)</option><option>Bin offen</option></select></div>
+<div class="field"><label for="chZeit">Wann ungefähr?</label><input class="input" id="chZeit" placeholder="z. B. ab März 2027"></div></div>
+<div class="field"><label for="chRegion">Wo? (Land, Region oder Stadt)</label><input class="input" id="chRegion" placeholder="z. B. Portugal, Spanien oder Deutschland"></div>
+<div class="two"><div class="field"><label for="chAlter">Dein Alter</label><select class="select" id="chAlter"><option>18 bis 24</option><option>25 bis 29</option><option selected>30 bis 34</option><option>35 bis 39</option><option>40 bis 49</option><option>50 bis 59</option><option>60 und älter</option></select></div>
+<div class="field"><label for="chMix">Mitbewohner sollten</label><select class="select" id="chMix"><option>ungefähr in meinem Alter sein</option><option>gern gemischt sein</option><option>Alter ist mir egal</option></select></div></div>
+<div class="field"><label for="chArbeit">Deine Situation</label><select class="select" id="chArbeit"><option>Ich arbeite voll remote</option><option>Ich kann teilweise remote arbeiten</option><option>Ich möchte vor allem Urlaub machen</option><option>Etwas anderes</option></select></div>
+<div class="field"><label for="chInt">Deine Interessen</label><textarea class="textarea" id="chInt" placeholder="z. B. Laufen, Kochen, Brettspiele, Natur, Musik"></textarea></div>
+<div class="field"><label for="chMsg">Noch etwas? (optional)</label><textarea class="textarea" id="chMsg" placeholder="z. B. Link zu deinem Haus, Anzahl Plätze, Wünsche an die Gruppe"></textarea></div>
+<label class="check"><input type="checkbox" id="chAge"> <span>Ich bin mindestens 18 Jahre alt.</span></label>
+<label class="check"><input type="checkbox" id="chOk"> <span>Ich bin einverstanden, dass meine Angaben zum Zusammenstellen passender Gruppen verarbeitet werden. Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen.</span></label>
+<p class="err" id="chErr" role="alert"></p>
+<button class="btn primary" type="submit">Interesse anmelden</button>
+<p class="note">Beim Absenden öffnet sich dein E-Mail-Programm mit der fertigen Nachricht. Sende sie ab, dann melden wir uns.</p></form></div></div></section>"""
+w('community-houses/index.html',layout('houses','/community-houses/','Community Houses: gemeinsam wohnen und arbeiten | FindeDeineLeute.de','Gemeinsam wohnen für 1 bis 6 Monate oder langfristig: Finde Menschen, die zu dir passen, für ein Haus im In- und Ausland. Gegen Einsamkeit, für Remote-Arbeitende und alle, die gern in Gemeinschaft leben.',ch))
+
 # ---------- RECHT ----------
 imp='''<div class="legalwrap prose-l"><h1 class="page-title">Impressum</h1>
 <p>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz).</p>
@@ -601,6 +654,8 @@ ds='''<div class="legalwrap prose-l"><h1 class="page-title">Datenschutzerklärun
 <p>Wenn du bei einer Community auf das Herz tippst, speichert dein Browser diese Auswahl lokal im sogenannten Local Storage. Die Daten verlassen dein Gerät nicht und werden nicht an uns übertragen. Sie dienen ausschließlich dazu, die von dir gewünschte Funktion bereitzustellen (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO in Verbindung mit § 25 Abs. 2 Nr. 2 TDDDG). Du kannst die Daten jederzeit löschen, indem du Einträge von der Merkliste entfernst oder den Browserspeicher leerst. Wenn du eine Merkliste als Link teilst, sind die ausgewählten Communities im Link enthalten. Der Kalender-Export erzeugt eine Datei direkt in deinem Browser, ohne Übertragung an uns.</p>
 <h2>5b. Newsletter</h2>
 <p>Wenn du dich zum Newsletter anmeldest, öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht. Wir verwenden deine E-Mail-Adresse und, falls angegeben, deine Stadt ausschließlich, um dir den Newsletter zu senden (Rechtsgrundlage: Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO). Du kannst jederzeit per E-Mail an <a href="mailto:nicky.nikaaa@gmail.com">nicky.nikaaa@gmail.com</a> widerrufen. Wir tragen dich nach deiner Nachricht manuell in den Verteiler ein und bestätigen das per Antwort. Sobald wir einen Newsletter-Dienst einsetzen, ergänzen wir diese Erklärung um den Anbieter.</p>
+<h2>5c. Community Houses</h2>
+<p>Wenn du auf der Seite Community Houses dein Interesse anmeldest, öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht, die du selbst absendest. Sie enthält deinen Vornamen, deine E-Mail-Adresse, deine Rolle, Zeitraum und Wunschregion, deine Altersgruppe, deine Wünsche an die Gruppe, deine Arbeitssituation, deine Interessen und optional eine Nachricht. Ich verwende die Angaben ausschließlich, um passende Gruppen zusammenzustellen und mich bei dir zu melden. Ich gebe sie nur mit deiner Zustimmung an andere Interessenten oder Hosts weiter. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die du jederzeit per E-Mail widerrufen kannst. Ich frage nicht nach besonderen Kategorien personenbezogener Daten (zum Beispiel Gesundheit, Beziehungsstatus oder sexuelle Orientierung). Die Daten werden gelöscht, sobald sie nicht mehr gebraucht werden, spätestens zwölf Monate nach dem letzten Kontakt.</p>
 <h2>6. Externe Links</h2>
 <p>FindeDeineLeute.de verlinkt auf externe Seiten der aufgeführten Communities und Quellen. Sobald du einen solchen Link anklickst, verlässt du diese Website. Für die Datenverarbeitung auf den Zielseiten gelten deren eigene Datenschutzbestimmungen.</p>
 <h2>7. Cookies, Tracking, Analyse</h2>
@@ -701,7 +756,7 @@ for e in data:
     pub.append(d)
 w('calendar.json',json.dumps({'updated':LASTRUN or TODAY,'items':CALIT},ensure_ascii=False,separators=(',',':')))
 w('communities.json',json.dumps({"updated":LASTRUN or TODAY,"cities":cities,"items":pub},ensure_ascii=False,separators=(',',':')))
-urls=['/','/entdecken/','/staedte/','/online/','/ki/','/kalender/','/auswertung/','/presse/','/newsletter/','/ratgeber/']+['/ratgeber/%s/'%a['slug'] for a in ARTICLES]+combo_pages+runclub_pages+aktuell_pages+['/%s/'%s for _,s in cities]+['/ueber-uns/','/kontakt/']
+urls=['/','/entdecken/','/staedte/','/online/','/ki/','/kalender/','/auswertung/','/presse/','/newsletter/','/community-houses/','/ratgeber/']+['/ratgeber/%s/'%a['slug'] for a in ARTICLES]+combo_pages+runclub_pages+aktuell_pages+['/%s/'%s for _,s in cities]+['/ueber-uns/','/kontakt/']
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n'%(DOMAIN,u,TODAY) for u in urls)+'</urlset>\n'
 w('sitemap.xml',sm)
 w('robots.txt','User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n'%DOMAIN)

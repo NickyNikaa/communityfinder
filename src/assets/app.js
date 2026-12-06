@@ -311,4 +311,15 @@ if(nf2){nf2.addEventListener('submit',function(e){e.preventDefault();var m=$('#n
   if(!$('#nlOk').checked){er.textContent='Bitte stimme dem Erhalt des Newsletters zu.';return}
   deliver('Newsletter-Anmeldung',[['E-Mail',m],['Stadt',$('#nlCity').value||'keine Angabe'],['Einwilligung','Ja, ich möchte den Newsletter erhalten und habe die Datenschutzerklärung gelesen.']],function(s){
     ok($('#nlBox'),s==='error'?'Das hat nicht geklappt':'Fast geschafft',s==='error'?'Bitte schreib uns direkt eine E-Mail.':'Sende die vorbereitete E-Mail ab. Wir tragen dich ein und bestätigen kurz.',s==='mailto')})})}
+
+/* ===== Community Houses ===== */
+var chf=$('#chForm');
+if(chf){chf.addEventListener('submit',function(e){e.preventDefault();var er=$('#chErr'),m=$('#chMail').value.trim(),n=$('#chName').value.trim();er.textContent='';
+  if(!n){er.textContent='Bitte gib deinen Vornamen ein.';return}
+  if(!MAIL.test(m)){er.textContent='Bitte gib eine gültige E-Mail-Adresse ein.';return}
+  if(!$('#chInt').value.trim()){er.textContent='Bitte nenne ein paar Interessen, damit wir passend zusammenstellen können.';return}
+  if(!$('#chAge').checked){er.textContent='Die Anmeldung ist erst ab 18 Jahren möglich.';return}
+  if(!$('#chOk').checked){er.textContent='Bitte stimme der Verarbeitung deiner Angaben zu.';return}
+  deliver('Community Houses: Interesse',[['Vorname',n],['E-Mail',m],['Rolle',$('#chRole').value],['Dauer',$('#chDauer').value],['Zeitraum',$('#chZeit').value.trim()||'offen'],['Region',$('#chRegion').value.trim()||'offen'],['Alter',$('#chAlter').value],['Mitbewohner',$('#chMix').value],['Situation',$('#chArbeit').value],['Interessen',$('#chInt').value.trim()],['Nachricht',$('#chMsg').value.trim()||'-'],['Einwilligung','Ja, ich bin mindestens 18 und habe die Datenschutzerklärung gelesen.']],function(s){
+    ok($('#chBox'),s==='error'?'Das hat nicht geklappt':'Fast geschafft',s==='error'?'Bitte schreib uns direkt eine E-Mail.':'Sende die vorbereitete E-Mail ab. Wir melden uns, sobald wir passende Leute für dich gefunden haben.',s==='mailto')})})}
 })();
