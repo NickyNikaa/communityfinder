@@ -578,7 +578,7 @@ if HOUSES:
     houses_html='<div class="grid">%s</div>'%''.join(house_card(h) for h in HOUSES)
 else:
     houses_html='<p class="lede">Hier erscheinen die ersten Häuser, sobald sie eingetragen sind. Du betreibst eines oder planst eines? Schick uns unten eine Anfrage als Host.</p>'
-ch=f"""<div class="pagehead"><span class="eyebrow">Neu: Community Houses</span><h1 class="page-title">Verbring deine Zeit mit Menschen, die zu deiner Tagesform passen</h1>
+ch=f"""<div class="pagehead"><span class="eyebrow">Neu: Community Houses</span><h1 class="page-title">Dein Haus, deine Leute, bessere Lebensqualität</h1>
 <p class="page-sub">Community Houses sind Häuser, in denen Menschen für einige Wochen, Monate oder langfristig zusammenleben. Zum Beispiel ein gemietetes Haus am Meer, in dem ein paar Leute remote arbeiten, abends zusammen kochen und am Wochenende etwas unternehmen. Wir bringen Menschen zusammen, die zueinander passen.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a class="btn primary" href="#chBox">Interesse anmelden</a><a class="btn ghost" href="#haeuser">Häuser ansehen</a></div></div>
 <section class="csec"><h2>Warum Community Houses?</h2>
