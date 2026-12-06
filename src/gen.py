@@ -336,16 +336,16 @@ for city,slug in cities:
         _f=[e for e in items if e['c']==_c and e['f']!='online']
         if _f: names3.append(_f[0]['n'])
     if not names3: names3=[e['n'] for e in items[:3]]
-    if leute_l: g1=f'Für den Start eignen sich offene Treffs wie {join_de([e["n"] for e in leute_l[:3]])}. Sie sind darauf ausgelegt, dass Neue vorbeikommen.'
+    if leute_l: g1=f'Im Bereich Neue Leute {"steht" if len(leute_l)==1 else "stehen"} unter anderem {join_de([e["n"] for e in leute_l[:3]])}. Wie man dazukommt, steht jeweils bei der Gruppe.'
     else: g1=f'Für den Start eignen sich Gruppen mit festem Rhythmus, etwa aus den Bereichen {join_de(top3)}. Dort siehst du jede Woche dieselben Leute.'
-    g2=(f'Im Kalender sind {len(_wk)} Gruppen mit festen, wiederkehrenden Terminen für {city} eingetragen.') if _wk else ''
+    g2=(f'Im Kalender {"ist" if len(_wk)==1 else "sind"} {len(_wk)} {"Gruppe" if len(_wk)==1 else "Gruppen"} mit festen, wiederkehrenden Terminen für {city} eingetragen.') if _wk else ''
     gchips=''.join('<a class="chip" href="/%s/%s/">%s</a>'%(slug,c,E(CATINFO[c][0])) for c in ('leute','spiele','sprachen','outdoor','sport') if (city,c) in HAS)
     if city in RUNC: gchips+='<a class="chip" href="/%s/run-clubs/">Run Clubs in %s</a>'%(slug,E(city))
     guide=(f'<section class="csec" id="anschluss"><h2>So findest du in {E(city)} Anschluss</h2><p class="lede" style="max-width:62ch">{E(g1)} {E(g2)}</p>'
       +(f'<div class="chips" style="margin:14px 0">{gchips}</div>' if gchips else '')
       +'<p class="note">Mehr Tipps: <a href="/ratgeber/freunde-finden-nach-dem-umzug/">Freunde finden nach dem Umzug</a>, <a href="/ratgeber/stammtisch-finden-und-hingehen/">Allein zum Stammtisch</a> und <a href="/ratgeber/neu-in-der-stadt-leute-kennenlernen/">Neu in der Stadt: 9 Wege, Leute kennenzulernen</a>.</p></section>')
     cq=[(f'Wie lerne ich in {city} neue Leute kennen?',f'Am besten über Gruppen mit festem Rhythmus. In {city} stehen {len(items)} Einträge im Verzeichnis, darunter {join_de(names3)}. Geh mehrmals zur selben Gruppe, dann wirst du schnell zum bekannten Gesicht.'),
-        (f'Gibt es in {city} Stammtische und Treffs für Neue?',(f'Ja, im Verzeichnis {"steht" if len(leute_l)==1 else "stehen"} {len(leute_l)} {"Gruppe" if len(leute_l)==1 else "Gruppen"} in der Kategorie Neue Leute, zum Beispiel {join_de([e["n"] for e in leute_l[:3]])}.') if leute_l else f'Aktuell sind in {city} nur wenige offene Treffs für Neue eingetragen. Gruppen aus Sport, Spielen oder Sprachen sind ein guter Einstieg. Du kannst einen Stammtisch eintragen lassen oder selbst einen starten.'),
+        (f'Gibt es in {city} Stammtische und Treffs für Neue?',(f'Im Verzeichnis {"steht" if len(leute_l)==1 else "stehen"} {len(leute_l)} {"Gruppe" if len(leute_l)==1 else "Gruppen"} in der Kategorie Neue Leute, zum Beispiel {join_de([e["n"] for e in leute_l[:3]])}. Wie man dazukommt, steht jeweils bei der Gruppe.') if leute_l else f'Aktuell sind in {city} nur wenige offene Treffs für Neue eingetragen. Gruppen aus Sport, Spielen oder Sprachen sind ein guter Einstieg. Du kannst einen Stammtisch eintragen lassen oder selbst einen starten.'),
         (f'Welche Themen gibt es in {city} besonders häufig?',f'Am häufigsten sind im Verzeichnis die Kategorien {join_de(top3)}. Alle Themen findest du oben auf dieser Seite.'),
         (f'Wie aktuell sind die Einträge für {city}?','Wir prüfen die Links alle zwei Wochen automatisch. Instagram und Facebook rufen wir dabei nicht automatisch ab, deshalb prüfe Termine bitte vor dem Besuch bei der Community.')]
     cfaq='<section class="csec" id="faq"><h2>Häufige Fragen zu %s</h2><div class="faq">%s</div></section>'%(E(city),''.join('<details><summary>%s</summary><p>%s</p></details>'%(E(q),E(a)) for q,a in cq))
